@@ -1,0 +1,48 @@
+﻿Drop database project1;
+Create database project1;
+Use project1;
+CREATE TABLE user_details(SNO int NOT NULL auto_increment,email_id char(100) NOT NULL UNIQUE,first_name char(30) NOT NULL,last_name char(50) NOT NULL,password char(10) NOT NULL,age int(3) NOT NULL,PRIMARY KEY (SNO));
+
+
+CREATE TABLE activity_tracker(SNO int NOT NULL auto_increment,email_id char(100) NOT NULL,created_date datetime NOT NULL,activity char(20) NOT NULL,duration time NOT NULL,PRIMARY KEY (SNO),FOREIGN KEY (email_id) REFERENCES user_details (email_id));
+
+
+CREATE TABLE calorie_tracker(SNO int NOT NULL auto_increment,email_id char(100) NOT NULL,created_date datetime NOT NULL,breakfast float NOT NULL,lunch float NOT NULL,snacks float NOT NULL,dinner float NOT NULL,PRIMARY KEY(SNO),FOREIGN KEY (email_id) REFERENCES user_details(email_id));
+
+
+CREATE TABLE entertainment_tracker(SNO int NOT NULL auto_increment,email_id char(100) NOT NULL,created_date datetime NOT NULL,time_on_tv time NOT NULL,time_on_gadgets time NOT NULL,time_on_gaming time NOT NULL,PRIMARY KEY(SNO),FOREIGN KEY (email_id) REFERENCES user_details(email_id));
+
+
+CREATE TABLE health_history(SNO int NOT NULL auto_increment,email_id char(100) NOT NULL,created_date datetime NOT NULL,weight float NOT NULL,height float NOT NULL,BMI float NOT NULL,PRIMARY KEY(SNO),FOREIGN KEY (email_id) REFERENCES user_details(email_id));
+
+
+CREATE TABLE hydration_tracker(SNO int NOT NULL auto_increment,
+email_id char(100) NOT NULL,created_date datetime NOT NULL,
+water_consumed float NOT NULL,PRIMARY KEY(SNO),FOREIGN KEY (email_id) REFERENCES user_details(email_id));
+
+
+CREATE TABLE medicine_details(SNO int NOT NULL auto_increment,email_id char(100) NOT NULL,created_date datetime NOT NULL,pill_name char(30) NOT NULL,pill_time time NOT NULL,PRIMARY KEY(SNO),FOREIGN KEY (email_id) REFERENCES user_details(email_id));
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE finance_tracker(SNO int NOT NULL auto_increment,email_id char(100) NOT NULL,created_date datetime NOT NULL,salary float NOT NULL,expenditure float NOT NULL,savings float NOT NULL,rent float NOT NULL,PRIMARY KEY(SNO),FOREIGN KEY (email_id) REFERENCES user_details(email_id));
+
+
+CREATE TABLE sleep_tracker(SNO int NOT NULL auto_increment,email_id char(100) NOT NULL,created_date datetime NOT NULL,sleep_duration int NOT NULL,PRIMARY KEY(SNO),FOREIGN KEY (email_id) REFERENCES user_details(email_id));
+
+
+CREATE TABLE shopping_list(SNO int NOT NULL auto_increment,email_id char(100) NOT NULL,created_date datetime NOT NULL,item_name char(20) NOT NULL,PRIMARY KEY(SNO),FOREIGN KEY (email_id) REFERENCES user_details(email_id));
+
+
+CREATE TABLE task(SNO int NOT NULL auto_increment,email_id char(100) NOT NULL,created_date datetime NOT NULL,task char(100) NOT NULL,is_completed char(3) NOT NULL,PRIMARY KEY(SNO),FOREIGN KEY (email_id) REFERENCES user_details(email_id));

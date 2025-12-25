@@ -1,0 +1,25 @@
+---
+
+### 2. .gitignore
+This file ensures that temporary files and sensitive database configurations aren't accidentally uploaded to your GitHub repository.
+
+```text
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment folders
+venv/
+env/
+.env
+
+# Database & IDE files
+*.db
+*.sqlite
+.vscode/
+.idea/
+
+# OS specific files
+.DS_Store
+Thumbs.db
